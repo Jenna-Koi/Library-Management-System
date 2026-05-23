@@ -1,0 +1,46 @@
+CREATE DATABASE LIBRARY;
+USE LIBRARY;
+
+CREATE TABLE STUDENT(
+stuname varchar (100),
+stuid int primary key,
+stuemail varchar (100));
+
+INSERT INTO STUDENT(stuname, stuid, stuemail)
+VALUES
+('Paul', 1111, 'paulmuiruri24@gmail.com'),
+('jane', 2222, 'janejenny@gmail.com'),
+('suzie', 3333, 'suzannganga@gmail.com');
+
+
+DROP TABLE STUDENT;
+
+CREATE TABLE BOOK(
+bookid int primary key,
+bookname varchar(70),
+author varchar (80),
+ISBN int (50), 
+category varchar (60),
+availablecopies varchar (55),
+issuedate date,
+bookstatus varchar (50)
+);
+
+
+
+USE LIBRARY;
+
+CREATE TABLE BORROWING(
+borrowid int primary key,
+stuid int ,
+borrowdate date,
+duedate date,
+bookid int,
+FOREIGN KEY (stuid) references STUDENT (stuid),
+FOREIGN KEY (bookid) references BOOK (bookid)
+);
+
+
+
+
+

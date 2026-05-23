@@ -1,0 +1,668 @@
+
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Library Dashboard </title>
+
+  <style>
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: #f4f6fb;
+        padding-top: 70px; /* Adjusted padding to perfectly fit fixed navbar */
+    }
+
+    /* 2. TOP NAVBAR LAYOUT */
+    .navbar {
+        width: 100%;
+        height: 70px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        gap: 15px;
+    }
+
+    .navbar-brand {
+        font-size: 26px;
+        font-weight: bold;
+        color: #1e3a8a;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-grow: 1;
+        justify-content: flex-end;
+    }
+
+    /* 3. DESKTOP NAVIGATION LINKS */
+    .navbar-menu {
+        display: flex;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .navbar-menu a {
+        color: #1e3a8a;
+        text-decoration: none;
+        padding: 10px 15px;
+        font-size: 16px;
+        font-weight: 500;
+        border-radius: 4px;
+        transition: 0.2s;
+        background: transparent; 
+    }
+
+    .navbar-menu a.active {
+        background: #2563eb !important; 
+        color: #ffffff !important;
+        border-radius: 18px;
+    }
+
+    /* 4. SEARCH UTILITY FUNCTIONS */
+    .search-container {
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        max-width: 180px; /* Shrunk width constraint down to 180px */
+        margin-left: auto;
+    }
+
+    .search-input {
+        width: 100%; /* Fixed typo from 1220% back to normal operational scale */
+        padding: 6px 10px;
+        font-size: 13px;
+        border: 1px solid #cbd5e1;
+        border-right: none;
+        outline: none;
+        transition: border-color 0.2s;
+        border-radius: 18px 0 0 18px; /* Balanced border-radius across input container */
+    }
+
+    .search-input:focus {
+        border-color: #2563eb;
+    }
+
+    .search-btn {
+        padding: 6px 12px;
+        background: #2563eb;
+        color: white;
+        border: 1px solid #2563eb;
+        border-radius: 0 18px 18px 0;
+        cursor: pointer;
+        font-size: 13px;
+        transition: background 0.2s;
+    }
+
+    .search-btn:hover {
+        background: #1d4ed8;
+    }
+
+    /* 5. RESPONSIVE CONTROLS & SIDEBAR ENGINE */
+    .hamburger {
+        font-size: 30px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #1e3a8a;
+        display: none; 
+    }
+
+    .sidebar {
+        display: none; 
+    }
+
+    /* 6. MEDIA TABLET/MOBILE QUERY BREAKPOINTS (768px) */
+    @media(max-width: 768px) {
+        .navbar-menu {
+            display: none;
+        }
+
+        .hamburger {
+            display: block;
+        }
+
+        .sidebar {
+            display: block;
+            position: fixed;
+            top: 70px; /* Placed right below the 70px navbar to drop any gaps */
+            left: -220px; 
+            width: 220px;
+            height: calc(100vh - 70px);
+            background: linear-gradient(to bottom, #2563eb, #1d4ed8);
+            padding-top: 20px;
+            transition: 0.3s ease;
+            z-index: 999; 
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 18px 25px;
+            font-size: 18px;
+            transition: 0.2s;
+            background: transparent; 
+        }
+
+        .sidebar a.active {
+            background: #ffffff !important;
+            color: #1d4ed8 !important;
+            font-weight: bold;
+        }
+    }
+
+    /* 7. MEDIA ULTRA-SMALL MOBILE QUERY BREAKPOINTS (480px) */
+    @media(max-width: 480px) {
+        .navbar-brand {
+            font-size: 20px;
+        }
+        
+        .search-container {
+            max-width: 140px; /* Let container scale down gracefully on minor screens */
+        }
+    }
+
+
+    /* library books view */
+ *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f6fb;
+      padding:30px;
+      color:#222;
+    }
+
+    .dashboard{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .header{
+      margin-bottom:30px;
+    }
+
+    .header h1{
+      font-size:34px;
+      color:#1e3a8a;
+      margin-bottom:10px;
+    }
+
+    .header p{
+      color:#666;
+      font-size:16px;
+    }
+
+    /* BOOK GRID */
+
+    .books-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .book-card{
+      background:#fff;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .book-card:hover{
+      transform:translateY(-5px);
+    }
+
+    /* IMAGE SECTION */
+
+    .book-cover{
+      width:100%;
+      height:300px;
+      border-radius:14px;
+      overflow:hidden;
+      margin-bottom:15px;
+      background:#ddd;
+    }
+
+    .book-cover img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .book-title{
+      font-size:22px;
+      font-weight:bold;
+      margin-bottom:8px;
+    }
+
+    .author{
+      color:#777;
+      margin-bottom:15px;
+      font-size:15px;
+    }
+
+    /* BADGES */
+
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:8px;
+      font-size:14px;
+      font-weight:bold;
+      margin-right:10px;
+      margin-bottom:10px;
+    }
+
+    .category{
+      background:#dbeafe;
+      color:#2563eb;
+    }
+
+    .available{
+      background:#dcfce7;
+      color:#16a34a;
+    }
+
+    .borrowed{
+      background:#fef3c7;
+      color:#d97706;
+    }
+
+    /* PAGINATION */
+
+    .pagination{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .page-btn{
+      width:52px;
+      height:52px;
+      border:none;
+      border-radius:12px;
+      background:white;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .page-btn:hover{
+      background:#2563eb;
+      color:white;
+    }
+
+    .page-btn.active{
+      background:#2563eb;
+      color:white;
+    }
+
+    
+
+    /* MOBILE */
+
+    @media(max-width:600px){
+
+      body{
+        padding:15px;
+      }
+
+      .book-cover{
+        height:250px;
+      }
+
+      .book-title{
+        font-size:20px;
+      }
+
+    }
+
+
+</style>
+ 
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">Booklib</a>
+
+    <!-- Container keeping Search and Links right-aligned -->
+    <div class="nav-right">
+      
+      <!-- Desktop Navigation Links -->
+      <div class="navbar-menu" id="desktopMenu">
+        <a href="index.html" class="nav-link active" onclick="setActiveLink(this)">Home</a>
+        <a href="index.html" class="nav-link" onclick="setActiveLink(this)">Add Book</a>
+        <a href="admin.html" class="nav-link" onclick="setActiveLink(this)">Admin Management</a>
+        <a href="board.html" class="nav-link" onclick="setActiveLink(this)">Logs</a>
+      </div>
+
+      
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" onclick="toggleMenu()">
+        &#9776;
+      </button>
+    </div>
+  </nav>
+
+  <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search..." id="searchInput">
+        <button class="search-btn" onclick="handleSearch()">Search</button>
+      </div>
+
+
+  <!-- Mobile Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html" class="nav-link active" onclick="setActiveLink(this)">Home</a>
+    <a href="index.html" class="nav-link" onclick="setActiveLink(this)">Add Book</a>
+    <a href="admin.html" class="nav-link" onclick="setActiveLink(this)">Admin Management</a>
+    <a href="board.html" class="nav-link" onclick="setActiveLink(this)">Logs</a>
+  </div>
+
+  
+  <div class="dashboard">
+
+    <div class="header">
+      <h1>Library Dashboard</h1>
+
+    </div>
+
+    <!-- BOOKS -->
+    <div class="books-container" id="booksContainer"></div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+
+      <button class="page-btn" onclick="prevPage()">
+        &#10094;
+      </button>
+
+      <button class="page-btn active" id="page1Btn" onclick="goToPage(1)">
+        1
+      </button>
+
+      <button class="page-btn" id="page2Btn" onclick="goToPage(2)">
+        2
+      </button>
+
+      <button class="page-btn" onclick="nextPage()">
+        &#10095;
+      </button>
+
+    </div>
+
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar")
+        .classList.toggle("active");
+    }
+
+    function setActiveLink(clickedElement) {
+      const links = document.querySelectorAll('.nav-link');
+      
+      links.forEach(link => {
+        link.classList.remove('active');
+      });
+
+      const targetText = clickedElement.innerText;
+      links.forEach(link => {
+        if(link.innerText === targetText) {
+          link.classList.add('active');
+        }
+      });
+
+      document.getElementById("sidebar").classList.remove("active");
+    }
+
+    function handleSearch() {
+      const query = document.getElementById("searchInput").value;
+      if(query.trim() !== "") {
+        alert("Searching for: " + query);
+      } else {
+        alert("Please enter a search term.");
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        handleSearch();
+      }
+    });
+
+
+    // script for books 
+     const page1Books = [
+
+      {
+        title:"$100 Million Offer",
+        author:"Alex Hormozi",
+        category:"Business",
+        status:"Available",
+        image:"assets/offer.jpg"
+      },
+
+      {
+        title:"$100 Million Leads",
+        author:"Alex Hormozi",
+        category:"Business",
+        status:"Borrowed",
+        image:"assets/leads.jpg"
+      },
+
+      {
+        title:"Art of the Deal",
+        author:"Donald Trump",
+        category:"Business",
+        status:"Available",
+        image:"assets/Deal.jpg"
+      },
+
+      {
+        title:"Awaken the Giant Within",
+        author:"Tony Robbins",
+        category:"Psychology",
+        status:"Available",
+        image:"assets/Giant.jpg"
+      },
+
+      {
+        title:"Psychology of Money",
+        author:"Morgan Housel",
+        category:"Psychology",
+        status:"Borrowed",
+        image:"assets/Money.jpg"
+      },
+
+      {
+        title:"Secrets of the Millionaire Mind",
+        author:"T. Harv Eker",
+        category:"Psychology",
+        status:"Available",
+        image:"assets/Millionaire.jpg"
+      }
+
+    ];
+
+    // PAGE 2 BOOKS
+    const page2Books = [
+
+      {
+        title:"Rich Dad Poor Dad",
+        author:"Robert Kiyosaki",
+        category:"Finance",
+        status:"Available",
+        image:"assets/Richdad.jpg"
+      },
+
+      {
+        title:"How to Get Rich",
+        author:"Felix Dennis",
+        category:"Finance",
+        status:"Borrowed",
+        image:"assets/Getrich.jpg"
+      },
+
+      {
+        title:"Tax-Free Wealth",
+        author:"Tom Wheelwright",
+        category:"Finance",
+        status:"Available",
+        image:"assets/Taxfree.jpg"
+      }
+
+    ];
+
+
+    // CURRENT PAGE
+
+    let currentPage = 1;
+
+
+    // DISPLAY BOOKS
+
+    function displayBooks(page){
+
+      const container = document.getElementById("booksContainer");
+
+      container.innerHTML = "";
+
+      const books = page === 1 ? page1Books : page2Books;
+
+      books.forEach(book => {
+
+        const statusClass =
+          book.status === "Available"
+          ? "available"
+          : "borrowed";
+
+
+        container.innerHTML += `
+
+          <div class="book-card">
+
+            <div class="book-cover">
+              <img src="${book.image}" alt="${book.title}">
+            </div>
+
+            <div class="book-title">
+              ${book.title}
+            </div>
+
+            <div class="author">
+              ${book.author}
+            </div>
+
+            <span class="badge category">
+              ${book.category}
+            </span>
+
+            <span class="badge ${statusClass}">
+              ${book.status}
+            </span>
+
+          </div>
+
+        `;
+      });
+
+      updateButtons();
+    }
+
+
+    // GO TO PAGE
+
+    function goToPage(page){
+      currentPage = page;
+      displayBooks(currentPage);
+    }
+
+
+    // PREVIOUS PAGE
+
+    function prevPage(){
+
+      if(currentPage > 1){
+        currentPage--;
+        displayBooks(currentPage);
+      }
+
+    }
+
+
+    // NEXT PAGE
+
+    function nextPage(){
+
+      if(currentPage < 2){
+        currentPage++;
+        displayBooks(currentPage);
+      }
+
+    }
+
+
+    // UPDATE ACTIVE BUTTON
+
+    function updateButtons(){
+
+      document
+        .getElementById("page1Btn")
+        .classList.remove("active");
+
+      document
+        .getElementById("page2Btn")
+        .classList.remove("active");
+
+      document
+        .getElementById(`page${currentPage}Btn`)
+        .classList.add("active");
+
+    }
+
+
+    // INITIAL LOAD
+
+    displayBooks(currentPage);
+
+  </script>
+
+</body>
+</html>
